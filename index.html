@@ -1,0 +1,84 @@
+<!-- 웹 브라우저에서 실행 가능한 1v1 테트리스 메인 HTML 파일 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetils - 1v1 AI Battle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-container main-wrapper">
+        <header class="header">
+            <h1>TETILS <span class="badge">1v1 vs AI</span></h1>
+            <p>안드로이드 스튜디오 설치 대기용 웹 버전</p>
+            <div class="game-controls">
+                <select id="difficulty-select" class="glass-select">
+                    <option value="easy">AI 초보 (Easy)</option>
+                    <option value="medium" selected>AI 중수 (Medium)</option>
+                    <option value="hard">AI 고수 (Hard)</option>
+                </select>
+                <button id="start-btn" class="glass-btn">Start Game</button>
+                <button id="restart-btn" class="glass-btn hidden">Restart</button>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <!-- Player Area -->
+            <div class="player-container">
+                <div class="stats-panel glass-panel">
+                    <h2>PLAYER</h2>
+                    <div class="stat-row"><span>Score</span><span id="player-score">0</span></div>
+                    <div class="stat-row"><span>Combo</span><span id="player-combo">0</span></div>
+                    <div class="stat-row"><span>Lines</span><span id="player-lines">0</span></div>
+                    <div class="stat-row next-block-row">
+                        <span>Next</span>
+                        <canvas id="player-next-canvas" width="80" height="80"></canvas>
+                    </div>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="player-canvas" width="250" height="500"></canvas>
+                    <div id="player-game-over" class="game-over-overlay hidden">
+                        <h2>GAME OVER</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vs-divider">VS</div>
+
+            <!-- AI Area -->
+            <div class="player-container">
+                <div class="stats-panel glass-panel">
+                    <h2>COMPUTER (AI)</h2>
+                    <div class="stat-row"><span>Score</span><span id="ai-score">0</span></div>
+                    <div class="stat-row"><span>Combo</span><span id="ai-combo">0</span></div>
+                    <div class="stat-row"><span>Lines</span><span id="ai-lines">0</span></div>
+                    <div class="stat-row next-block-row">
+                        <span>Next</span>
+                        <canvas id="ai-next-canvas" width="80" height="80"></canvas>
+                    </div>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="ai-canvas" width="250" height="500"></canvas>
+                    <div id="ai-game-over" class="game-over-overlay hidden">
+                        <h2>GAME OVER</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls glass-panel">
+            <h3>Controls</h3>
+            <p>
+                <kbd>←</kbd> <kbd>→</kbd> Move &nbsp;&nbsp;|&nbsp;&nbsp; 
+                <kbd>↑</kbd> Rotate &nbsp;&nbsp;|&nbsp;&nbsp; 
+                <kbd>↓</kbd> Soft Drop &nbsp;&nbsp;|&nbsp;&nbsp; 
+                <kbd>Space</kbd> Hard Drop
+            </p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
